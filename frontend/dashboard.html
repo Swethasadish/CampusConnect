@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Dashboard</title>
+<style>
+body{
+    margin:0;
+    font-family:"Segoe UI", sans-serif;
+    background-image: url("dashboardd.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+.container{
+    width:800px;
+    margin:40px auto;
+    background:#fff;
+    padding:25px;
+    border-radius:10px;
+}
+h2{
+    text-align:center;
+    color:#2c3e50;
+}
+input{
+    width:300px;
+    padding:10px;
+    margin-right:10px;
+}
+button{
+    padding:10px 20px;
+    background:#28a745;
+    color:white;
+    border:none;
+    border-radius:6px;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+th,td{
+    padding:10px;
+    border:1px solid #ccc;
+    text-align:center;
+}
+th{
+    background:#f8f9fa;
+}
+.header{
+    background:#0d6efd;
+    color:white;
+    padding:20px;
+    text-align:center;
+    margin-bottom:30px;
+}
+.header h1{
+    margin:0;
+    font-size:28px;
+}
+.header p{
+    margin:5px 0 0;
+    font-size:14px;
+    opacity:0.9;
+}
+.pending{
+    color:#ffc107;
+    font-weight:600;
+}
+.approved{
+    color:#28a745;
+    font-weight:600;
+}
+.rejected{
+    color:#dc3545;
+    font-weight:600;
+}
+button{
+    transition:0.2s ease-in-out;
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+table tr:hover{
+    background:#f8f9fa;
+}
+.back-arrow{
+    position: fixed;
+    top: 20px;
+    right: 25px;
+    font-size: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #000;
+    z-index: 1000;
+}
+
+.back-arrow:hover{
+    color: #0d6efd;
+}
+
+
+</style>
+</head>
+<body>
+<div class="header">
+    <h1>Student Service Request System</h1>
+    <p>College Support Portal</p>
+</div>
+<div class="back-arrow" onclick="history.back()">←</div>
+<div class="container">
+<h2>Track Your Service Requests</h2>
+
+<input id="email" placeholder="Enter your Email ID">
+<button onclick="load()">Search</button>
+
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Description</th>
+<th>Status</th>
+<th>Admin Remark</th>
+</tr>
+</thead>
+<tbody id="body"></tbody>
+</table>
+</div>
+
+<script>
+function load(){
+fetch(`http://localhost:3000/my-requests?email=${email.value}`)
+.then(r=>r.json())
+.then(d=>{
+body.innerHTML="";
+if(d.length===0){
+body.innerHTML="<tr><td colspan='4'>No requests found</td></tr>";
+}
+d.forEach(x=>{
+body.innerHTML+=`
+<tr>
+<td>${x.category}</td>
+<td>${x.description}</td>
+<td class="${x.status.toLowerCase()}">${x.status}</td>
+<td>${x.remark}</td>
+</tr>`;
+});
+});
+}
+</script>
+<footer style="text-align:center;margin-top:30px;color:#6c757d;">
+    © 2025 Student Service Request System
+</footer>
+
+</body>
+</html>

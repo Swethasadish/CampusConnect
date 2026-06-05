@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Portal</title>
+
+<style>
+body{
+    margin:0;
+    font-family:"Segoe UI", sans-serif;
+    background-image: url("home.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.portal-box{
+    width:420px;
+    background: rgba(255,255,255,0.92);
+    padding:40px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+.portal-box h1{
+    margin:0;
+    font-size:24px;
+    color:#000;
+}
+
+.portal-box h2{
+    margin:10px 0 25px;
+    font-size:18px;
+    color:#2c3e50;
+}
+
+.portal-box button{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    font-size:16px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.request-btn{
+    background:#0d6efd;
+    color:white;
+}
+
+.request-btn:hover{
+    background:#0b5ed7;
+}
+
+.track-btn{
+    background:#198754;
+    color:white;
+}
+
+.track-btn:hover{
+    background:#157347;
+}
+</style>
+</head>
+
+<body>
+
+<div class="portal-box">
+    <h1>PUDUCHERRY TECHNOLOGICAL UNIVERSITY</h1>
+    <h2>Student Service Portal</h2>
+
+    <button class="request-btn" onclick="location.href='request.html'">
+        Submit New Request
+    </button>
+
+    <button class="track-btn" onclick="location.href='dashboard.html'">
+        Track Request Status
+    </button>
+</div>
+
+</body>
+</html>

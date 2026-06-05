@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1767152578062,
+    "email": "swethasadish2004@gmail.com",
+    "regno": "2301107105",
+    "category": "Fee Receipt",
+    "description": "please issue the fee receipt ",
+    "status": "Approved",
+    "remark": "your request has been approved"
+  },
+  {
+    "id": 1767185463162,
+    "email": "ramya23@gmail.com",
+    "regno": "2301107099",
+    "category": "Bonafide Certificate",
+    "description": "request to issue bonafide certificate for doing 2 weeks internship",
+    "status": "Rejected",
+    "remark": "your request has been rejected"
+  },
+  {
+    "id": 1780668915530,
+    "email": "deja2006@gmail.com",
+    "regno": "2301107099",
+    "category": "Other",
+    "description": "Lost my Id card..issue a new one",
+    "status": "Approved",
+    "remark": null
+  },
+  {
+    "id": 1780668915563,
+    "email": "deja2006@gmail.com",
+    "regno": "2301107099",
+    "category": "Other",
+    "description": "Lost my Id card..issue a new one",
+    "status": "Approved",
+    "remark": null
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Swetha S",
+    "email": "swethasadish2004@gmail.com",
+    "type": "ID Card Issue",
+    "details": "I missed my id card..please provide me a new one",
+    "status": "Pending"
+  },
+  {
+    "name": "Swetha S",
+    "email": "swethasadish2004@gmail.com",
+    "type": "Leave Application",
+    "details": "Request for 2 days leave",
+    "status": "Pending"
+  },
+  {
+    "name": "Ramya A",
+    "email": "ramya23@gmail.com",
+    "type": "Bonafide Certificate",
+    "details": "request to issue bonafide certificate for doing internship",
+    "status": "Pending"
+  }
+]

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Service Request</title>
+<style>
+  
+body{
+    margin:0;
+    font-family:"Segoe UI", sans-serif;
+    background-image: url("requestsss.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.container{
+    width:650px;
+    margin:40px auto;
+    background:rgba(255,255,255,0.9);
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#2c3e50;
+}
+label{
+    font-weight:600;
+}
+input, textarea, select{
+    width:100%;
+    padding:10px;
+    margin:6px 0 16px;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+button{
+    width:100%;
+    padding:12px;
+    background:#0069d9;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+}
+button:hover{
+    background:#0053b3;
+}
+.header{
+    background:#0d6efd;
+    color:white;
+    padding:20px;
+    text-align:center;
+    margin-bottom:30px;
+}
+.header h1{
+    margin:0;
+    font-size:28px;
+        color:#2c3e50;
+
+}
+.header p{
+    margin:5px 0 0;
+    font-size:14px;
+    opacity:0.9;
+}
+.back-arrow{
+    position: fixed;
+    top: 20px;
+    right: 25px;
+    font-size: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #000;
+    z-index: 1000;
+}
+
+.back-arrow:hover{
+    color: #0d6efd;
+}
+
+</style>
+</head>
+<body>
+<div class="header">
+    <h1>PUDUCHERRY TECHNOLOGICAL UNIVERSITY</h1>
+    <p>College Support Portal</p>
+</div>
+<div class="back-arrow" onclick="history.back()">←</div>
+<div class="container">
+<h2>Student Service Request Form</h2>
+
+<label>Email ID</label>
+<input id="email" type="email">
+
+<label>Register Number</label>
+<input id="regno">
+
+<label>Request Category</label>
+<select id="category">
+    <option>Bonafide Certificate</option>
+    <option>Fee Receipt</option>
+    <option>Leave Approval</option>
+    <option>Other</option>
+</select>
+
+<label>Request Description</label>
+<textarea id="desc" rows="4"></textarea>
+
+<button onclick="submitRequest()">Submit Request</button>
+</div>
+
+<script>
+function submitRequest(){
+fetch("http://localhost:3000/submit",{
+method:"POST",
+headers:{ "Content-Type":"application/json" },
+body:JSON.stringify({
+email:email.value,
+regno:regno.value,
+category:category.value,
+description:desc.value
+})
+})
+.then(()=>alert("Request submitted successfully"));
+}
+</script>
+<footer style="text-align:center;margin-top:30px;color:#6c757d;">
+    © 2025 Student Service Request System
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Panel</title>
+<style>
+body{
+    margin:0;
+    font-family:"Segoe UI", sans-serif;
+    background-image: url("admin.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+.container{
+    width:95%;
+    margin:20px auto;
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+th,td{
+    padding:10px;
+    border:1px solid #ccc;
+    text-align:center;
+}
+button{
+    padding:6px 12px;
+    margin:2px;
+}
+.approve{background:#28a745;color:white;}
+.reject{background:#dc3545;color:white;}
+.header{
+    background:#0d6efd;
+    color:white;
+    padding:20px;
+    text-align:center;
+    margin-bottom:30px;
+}
+.header h1{
+    margin:0;
+    font-size:28px;
+}
+.header p{
+    margin:5px 0 0;
+    font-size:14px;
+    opacity:0.9;
+}
+button{
+    transition:0.2s ease-in-out;
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+table tr:hover{
+    background:#f8f9fa;
+}
+
+
+</style>
+</head>
+<body>
+<div class="header">
+    <h1>Student Service Request System</h1>
+    <p>College Support Portal</p>
+</div>
+
+<div class="container">
+<h2>Admin – Student Requests</h2>
+
+<table>
+<thead>
+<tr>
+<th>Email</th>
+<th>Reg No</th>
+<th>Category</th>
+<th>Description</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="body"></tbody>
+</table>
+</div>
+
+<script>
+function load(){
+fetch("http://localhost:3000/all-requests")
+.then(r=>r.json())
+.then(d=>{
+body.innerHTML="";
+d.forEach(x=>{
+body.innerHTML+=`
+<tr>
+<td>${x.email}</td>
+<td>${x.regno}</td>
+<td>${x.category}</td>
+<td>${x.description}</td>
+<td>${x.status}</td>
+<td>
+<button class="approve" onclick="update(${x.id},'Approved')">Approve</button>
+<button class="reject" onclick="update(${x.id},'Rejected')">Reject</button>
+</td>
+</tr>`;
+});
+});
+}
+
+function update(id,status){
+const remark=prompt("Enter remark");
+fetch("http://localhost:3000/update",{
+method:"POST",
+headers:{ "Content-Type":"application/json" },
+body:JSON.stringify({id,status,remark})
+}).then(load);
+}
+
+load();
+</script>
+
+<footer style="text-align:center;margin-top:30px;color:#6c757d;">
+    © 2025 Student Service Request System
+</footer>
+
+</body>
+</html>
